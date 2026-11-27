@@ -40,6 +40,8 @@ file, between `script` tags at the end of the `body`, so each page is still one
 file. `prompt` and `alert` open small boxes over the page, so open these pages
 in Chrome and answer the boxes as the videos do.
 
+From Week 10, the code runs on your own computer with Node, not in the browser. Each video folder from video 2 on has a `starter` folder, the project as the video begins, and a `finished` folder, the project as it ends. Open a terminal in the `finished` folder and run `npm install` once (the `node_modules` folder is not included), then start the server with `node --watch app.js`.
+
 ## Week 1
 
 | Video | Folder | What is in it |
@@ -150,3 +152,22 @@ New weeks are added as they are covered.
 | 4. Forms, utilities and your own CSS | [`week-09/04-forms-utilities`](week-09/04-forms-utilities) | `starter.html` is the page before the form, `contact.html` is the finished contact page with Bootstrap form classes and validation, and `styles.css` is our own stylesheet that loads after Bootstrap. |
 
 Each folder keeps its pictures in an `images` folder beside the page, so open the page from inside its folder. The Bootstrap files come from a CDN, so the pages need an internet connection.
+
+## Week 10
+
+| Video | Folder | What is in it |
+|---|---|---|
+| 1. How the web works: architecture and HTTP | [`week-10/01-http`](week-10/01-http) | This video types no code. `test-server.js` is the small test server that sends the same HTML as `text/html` and as `text/plain`, plus a `/broken` address that answers with a five hundred status. It needs only Node (`node test-server.js`). |
+| 2. Installing Node and running JavaScript outside the browser | [`week-10/02-node-intro`](week-10/02-node-intro) | `starter/hello.js` is the empty file as the video begins. `finished` has `hello.js` (a message and a loop with `console.log`) and the `package.json` from `npm init -y` with `"type": "module"`. `hello-with-mistake.js` adds a line that uses `document`, so Node stops with `ReferenceError: document is not defined`. |
+| 3. A web server with Express | [`week-10/03-express`](week-10/03-express) | `starter` is the `bakehouse-server` folder before Express: `hello.js`, `package.json`, and the Week 9 pages in `public`. `finished` adds `app.js`, which serves `public` with `express.static` on port 3000, the `express` dependency, and `package-lock.json`. |
+| 4. Routes and dynamic pages | [`week-10/04-routes`](week-10/04-routes) | `starter` is the previous finished project. `finished` adds the `bakes` array, `GET /bakes`, `GET /bake?id=2` with `req.query.id`, a page for a bake that does not exist, a log line for every request, and a 404 handler placed last. |
+| 5. Forms on the server: GET and POST | [`week-10/05-forms`](week-10/05-forms) | `starter` is the previous finished project. `finished` adds `express.urlencoded`, a GET form that chooses a bake, `action="/contact"` on the contact form, and `app.post('/contact', ...)`, which checks every field again on the server and answers 400 with the problems listed, or a thank-you page. |
+
+Videos 3 to 5 build one project, `bakehouse-server`, so each `starter` is the
+`finished` folder of the video before. Each folder from video 2 on has a short
+`README.txt` with the commands. The projects use Node 26 (the LTS release) and
+Express 5.3, with ES modules (`import`, and `"type": "module"` in
+`package.json`). The Bootstrap files come from a CDN, so the pages need an
+internet connection. `http://localhost:3000` only works on your own computer
+while the server is running; press Control C in the terminal to stop it. If
+port 3000 is already in use, stop the other program first.
