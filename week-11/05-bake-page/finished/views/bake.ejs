@@ -1,0 +1,16 @@
+<%- include('partials/header') %>
+<!-- One bake: picture and details side by side, stacked on a phone -->
+<div class="row g-4">
+  <!-- Picture of the bake -->
+  <div class="col-md-6">
+    <img src="/images/<%= bake.image %>" class="img-fluid rounded" alt="<%= bake.name %>">
+  </div>
+  <!-- Name, description, price and a link back to the list -->
+  <div class="col-md-6">
+    <h1><%= bake.name %></h1>
+    <p><%= bake.description %></p>
+    <p class="fs-4 fw-bold">€<%= bake.price %></p>
+    <a href="/bakes" class="btn btn-outline-secondary">Back to all bakes</a>
+  </div>
+</div>
+<%- include('partials/footer') %>

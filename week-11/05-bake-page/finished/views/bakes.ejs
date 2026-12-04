@@ -1,0 +1,20 @@
+<%- include('partials/header') %>
+<!-- Page heading -->
+<h1 class="mb-4">Our bakes</h1>
+<!-- One card for each bake. Markup adapted from the Bootstrap documentation, Card component: https://getbootstrap.com/docs/5.3/components/card/ -->
+<div class="row row-cols-1 row-cols-md-3 g-4">
+  <% for (const bake of bakes) { %>
+    <div class="col">
+      <div class="card h-100">
+        <img src="/images/<%= bake.image %>" class="card-img-top bake-photo" alt="<%= bake.name %>">
+        <div class="card-body">
+          <h2 class="card-title h5"><%= bake.name %></h2>
+          <p class="card-text"><%= bake.description %></p>
+          <p class="fw-bold">€<%= bake.price %></p>
+          <a href="/bake?id=<%= bake.id %>" class="btn btn-primary">View bake</a>
+        </div>
+      </div>
+    </div>
+  <% } %>
+</div>
+<%- include('partials/footer') %>

@@ -40,7 +40,7 @@ file, between `script` tags at the end of the `body`, so each page is still one
 file. `prompt` and `alert` open small boxes over the page, so open these pages
 in Chrome and answer the boxes as the videos do.
 
-From Week 10, the code runs on your own computer with Node, not in the browser. Each video folder from video 2 on has a `starter` folder, the project as the video begins, and a `finished` folder, the project as it ends. Open a terminal in the `finished` folder and run `npm install` once (the `node_modules` folder is not included), then start the server with `node --watch app.js`.
+From Week 10, the code runs on your own computer with Node, not in the browser. From Week 11 it also needs MySQL, installed in the first video. Each video folder from video 2 on has a `starter` folder, the project as the video begins, and a `finished` folder, the project as it ends. Open a terminal in the `finished` folder and run `npm install` once (the `node_modules` folder is not included), then start the server with `node --watch app.js`.
 
 ## Week 1
 
@@ -171,3 +171,18 @@ Express 5.3, with ES modules (`import`, and `"type": "module"` in
 internet connection. `http://localhost:3000` only works on your own computer
 while the server is running; press Control C in the terminal to stop it. If
 port 3000 is already in use, stop the other program first.
+
+## Week 11
+
+| Video | Folder | What is in it |
+|---|---|---|
+| 1. Installing MySQL and MySQL Workbench | [`week-11/01-mysql-install`](week-11/01-mysql-install) | This video types no code. The README gives the one check query, `SELECT VERSION();`, and a reminder to choose version 8.4 LTS on the download page. |
+| 2. Creating a database and a table | [`week-11/02-database-table`](week-11/02-database-table) | `queries.sql` has the statements typed in the video, in order. `load-database.sql` builds the finished database in one go, to catch up. The README has the `mysqldump` and `mysql` commands for the backup and restore. |
+| 3. Connecting Node to MySQL | [`week-11/03-node-mysql`](week-11/03-node-mysql) | `starter` is Week 10's finished server with the two new bake pictures. `finished` adds `mysql2`, a connection pool and a `/bakes` route that reads the rows from MySQL, with an error page if the query fails. |
+| 4. Templates with EJS | [`week-11/04-ejs-templates`](week-11/04-ejs-templates) | `starter` is the previous finished project. `finished` adds `ejs`, a `views` folder with `bakes.ejs`, `error.ejs` and shared header and footer partials, and Bootstrap cards for the bakes. |
+| 5. A page for each bake, and the contact form | [`week-11/05-bake-page`](week-11/05-bake-page) | `starter` is the previous finished project. `finished` adds a page for one bake read with a placeholder, a four oh four page for a bake that is not there, and the contact form answered with a thanks page or a list of problems. |
+
+Videos 3 to 5 build one project, `bakehouse-server`, so each `starter` is the `finished` folder of the video before. Run `npm install`
+once in a folder before you start it. The database name `G00123456` is the example student ID from the videos: change it to your own.
+The password `root` is an example for a learning machine only. The projects use Node 26, Express 5.3, EJS 7, `mysql2` 3.26 and MySQL 8.4.
+MySQL must be running before you start a server.

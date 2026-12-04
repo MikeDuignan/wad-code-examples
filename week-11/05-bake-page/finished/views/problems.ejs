@@ -1,0 +1,10 @@
+<%- include('partials/header') %>
+<!-- The contact form checks that failed: one list item for each problem -->
+<h1>Please check your message</h1>
+<ul>
+  <% for (const problem of problems) { %>
+    <li><%= problem %></li>
+  <% } %>
+</ul>
+<p><a href="/contact.html">Back to the form</a></p>
+<%- include('partials/footer') %>
